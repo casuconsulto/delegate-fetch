@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delegate-fetch"
+version = "0.1.0"
+description = "delegable fetch service with kind adapters: youtube-transcript, article-text, media"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+adapters = ["youtube-transcript-api", "yt-dlp", "gallery-dl"]
+
+[tool.setuptools]
+packages = ["fetch_service", "fetch_service.adapters"]

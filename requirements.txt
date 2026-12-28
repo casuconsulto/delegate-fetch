@@ -1,0 +1,6 @@
+# adapter dependencies. the core service is stdlib-only; an
+# instance missing a tool advertises that kind unavailable and
+# jobs route to an instance that has it.
+youtube-transcript-api
+yt-dlp
+gallery-dl
