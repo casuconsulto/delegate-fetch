@@ -1,0 +1,32 @@
+# canonical unit for the vm delegate-fetch instance (bun, v0.2.0).
+# installed copy: /etc/systemd/system/delegate-fetch.service
+# (guest system manager; user manager has no bus on this vm).
+# reinstall after vm replacement:
+#   cp ~/workspace/delegate-fetch-js/install/vm-delegate-fetch.service /etc/systemd/system/delegate-fetch.service
+#   systemctl daemon-reload && systemctl enable --now delegate-fetch.service
+# program/config/state persistent under ~/.local/share/delegate-fetch
+# (versions/, current.txt, data/config.json instance=vm port 47835).
+[Unit]
+Description=delegate-fetch service (vm instance, bun)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/hatch/.local/share/delegate-fetch
+Environment=HOME=/home/hatch
+Environment=FETCH_INSTALL_DIR=/home/hatch/.local/share/delegate-fetch
+Environment=FETCH_DATA_DIR=/home/hatch/.local/share/delegate-fetch/data
+ExecStart=/opt/hatch-image/bin/bun /home/hatch/.local/share/delegate-fetch/launcher.js serve
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+KillMode=control-group
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
